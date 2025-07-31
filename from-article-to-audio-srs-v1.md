@@ -1,8 +1,8 @@
 # Software Requirements Specification
 ## Article-to-Audio Converter Platform
 
-**Version:** 1.0  
-**Date:** July 25, 2025  
+**Version:** 1.1  
+**Date:** July 31, 2025  
 **Status:** Draft
 
 ---
@@ -40,7 +40,6 @@ The system aims to solve the common problem of accumulating unread articles by t
 - **WCAG**: Web Content Accessibility Guidelines
 - **CDN**: Content Delivery Network
 - **JWT**: JSON Web Token
-- **JWT**: JSON Web Token
 - **MVP**: Minimum Viable Product
 
 ### 1.4 References
@@ -48,7 +47,6 @@ The system aims to solve the common problem of accumulating unread articles by t
 - WCAG 2.1 Guidelines
 - RESTful API Design Best Practices
 - JWT RFC 7519 Specification
-- JWT RFC 7519
 
 ### 1.5 Overview
 This document is organized into four main sections: Introduction (current section), Overall Description, Specific Requirements, and Appendices. The document provides comprehensive requirements for building a minimum viable product (MVP) with considerations for future enhancements.
@@ -187,7 +185,7 @@ Primary functions include:
   - Character limit of 50,000 per article
 - Dependencies: FR-004
 
-**[FR-005A] [High] [Functional] Text Preprocessing for TTS**
+**[FR-006] [High] [Functional] Text Preprocessing for TTS**
 - Description: The system SHALL preprocess extracted text for optimal TTS output
 - Rationale: Improve audio quality and naturalness of speech synthesis
 - Acceptance Criteria:
@@ -201,7 +199,7 @@ Primary functions include:
   - Log preprocessing transformations for debugging
 - Dependencies: FR-005
 
-**[FR-006] [High] [Functional] Text-to-Speech Conversion**
+**[FR-007] [High] [Functional] Text-to-Speech Conversion**
 - Description: The system SHALL convert extracted text to audio files
 - Rationale: Core value proposition of the application
 - Acceptance Criteria:
@@ -212,11 +210,11 @@ Primary functions include:
   - Queue management for multiple conversions
   - Estimated time display based on text length
   - Email notification option when conversion completes
-- Dependencies: FR-005A, TTS API integration
+- Dependencies: FR-006, TTS API integration
 
 #### 3.1.3 Audio Management
 
-**[FR-007] [High] [Functional] Audio Library**
+**[FR-008] [High] [Functional] Audio Library**
 - Description: The system SHALL maintain a personal library of converted articles
 - Rationale: Enable content organization and retrieval
 - Acceptance Criteria:
@@ -227,9 +225,9 @@ Primary functions include:
   - Pagination (20 items per page)
   - Visual indicators for played/unplayed articles
   - Bulk actions (delete multiple)
-- Dependencies: FR-006
+- Dependencies: FR-007
 
-**[FR-008] [High] [Functional] Audio Playback**
+**[FR-009] [High] [Functional] Audio Playback**
 - Description: The system SHALL provide an integrated audio player
 - Rationale: Enable immediate content consumption
 - Acceptance Criteria:
@@ -242,9 +240,9 @@ Primary functions include:
   - Continue playing when navigating site
   - Background playback support on mobile devices
   - Keyboard shortcuts for playback control
-- Dependencies: FR-007
+- Dependencies: FR-008
 
-**[FR-009] [Medium] [Functional] Download Capability**
+**[FR-010] [Medium] [Functional] Download Capability**
 - Description: The system SHALL allow users to download audio files
 - Rationale: Enable offline listening
 - Acceptance Criteria:
@@ -254,9 +252,9 @@ Primary functions include:
   - Download progress indicator
   - Resume partial downloads
   - Bulk download (up to 5 files)
-- Dependencies: FR-007
+- Dependencies: FR-008
 
-**[FR-010] [Low] [Functional] Listening Analytics**
+**[FR-011] [Low] [Functional] Listening Analytics**
 - Description: The system MAY provide listening statistics
 - Rationale: Help users track their content consumption
 - Acceptance Criteria:
@@ -265,7 +263,7 @@ Primary functions include:
   - Most listened sources
   - Weekly/monthly trends
   - Export analytics data
-- Dependencies: FR-008
+- Dependencies: FR-009
 
 ### 3.2 Non-Functional Requirements
 
@@ -579,7 +577,7 @@ graph TD
 **Frontend:**
 - Framework: Next.js with React 18+ and TypeScript
 - Styling: Tailwind CSS
-- State Management: TanStack Query
+- State Management: zustand and TanStack Query
 - Audio Player: react-audio-player
 - PWA: Workbox
 
@@ -643,3 +641,8 @@ graph TD
 
 **Document Version History:**
 - v1.0 (2025-07-25): Initial draft with social login only approach
+- v1.1 (2025-07-31): Fixed formatting issues and requirement numbering
+  - Removed duplicate JWT definitions in Section 1.3
+  - Removed duplicate JWT RFC references in Section 1.4
+  - Corrected functional requirement numbering (FR-005A renamed to FR-006)
+  - Updated all dependent requirement references accordingly
